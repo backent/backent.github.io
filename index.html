@@ -96,6 +96,35 @@
     .card .stack { display: flex; flex-wrap: wrap; gap: 8px; }
     .card .stack span { font-size: 0.78rem; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 6px; }
 
+    /* ---------- Featured project ---------- */
+    .featured { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 36px; }
+    .featured .cover { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: top; display: block; cursor: zoom-in; border-bottom: 1px solid var(--border); background: var(--bg); }
+    .featured .body { padding: 26px 28px 30px; }
+    .featured .label { color: var(--accent); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.6px; text-transform: uppercase; }
+    .featured h3 { font-size: 1.45rem; margin: 8px 0 6px; }
+    .featured .meta { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 18px; }
+    .featured p { color: var(--text-dim); margin-bottom: 16px; }
+    .featured h4 { font-size: 0.95rem; margin: 18px 0 8px; color: var(--text); }
+    .featured ul { color: var(--text-dim); font-size: 0.95rem; padding-left: 18px; margin-bottom: 8px; }
+    .featured ul li { margin-bottom: 6px; }
+    .featured ul li strong { color: var(--text); }
+    .featured .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .featured .stack span { font-size: 0.78rem; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 6px; }
+
+    /* gallery thumbs */
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+    .gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--border); border-radius: 8px; cursor: zoom-in; transition: border-color .15s, transform .15s; }
+    .gallery img:hover { border-color: var(--accent); transform: translateY(-2px); }
+    @media (max-width: 560px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+
+    .subhead { font-size: 1rem; color: var(--text-dim); margin: 8px 0 18px; font-weight: 600; }
+
+    /* lightbox */
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.88); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 92vh; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+    .lightbox .close { position: absolute; top: 18px; right: 24px; color: #fff; font-size: 2rem; line-height: 1; background: none; border: none; cursor: pointer; }
+
     /* ---------- Experience ---------- */
     .timeline { display: grid; gap: 30px; }
     .item { display: grid; grid-template-columns: 170px 1fr; gap: 20px; }
@@ -125,7 +154,8 @@
       <ul>
         <li class="nav-hide"><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li class="nav-hide"><a href="#experience">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -213,9 +243,60 @@
       </div>
     </section>
 
-    <!-- FEATURED WORK -->
-    <section class="reveal" id="work">
-      <h2>What I've built</h2>
+    <!-- PROJECTS -->
+    <section class="reveal" id="projects">
+      <h2>Projects</h2>
+
+      <!-- Featured project -->
+      <article class="featured">
+        <img class="cover" src="images/opt-tmn-map.jpg"
+             alt="Mapping platform showing 998+ buildings clustered across Jakarta on Google Maps"
+             loading="lazy" />
+        <div class="body">
+          <span class="label">Featured project</span>
+          <h3>Enterprise Mapping &amp; Site-Management Platform</h3>
+          <p class="meta">Sole full-stack developer · Vue 3 + Go + PostgreSQL · 2026</p>
+
+          <p>
+            A single web platform that replaced a legacy admin tool for a
+            telecom operator's site-operations team. It gives them one live map
+            of the entire network — <strong>998+ buildings across Indonesia</strong> —
+            plus building management, points-of-interest, and acquisition
+            reporting that used to take hours of manual spreadsheet work.
+          </p>
+
+          <h4>What I built</h4>
+          <ul>
+            <li><strong>Interactive Google Maps view</strong> of 998+ buildings with marker clustering, type filters, and polygon-draw area selection.</li>
+            <li><strong>Buildings module</strong> — CRUD with rich filters (status, connectivity, region, grade), ERP sync, and assignment workflow.</li>
+            <li><strong>Points-of-Interest manager</strong> — branded POI groups with color tags and Excel import / export.</li>
+            <li><strong>Acquisition dashboard</strong> — KPI cards and ApexCharts breakdowns with date-range filtering.</li>
+            <li><strong>Auth &amp; roles</strong> (JWT) and one-click Excel export of any list view.</li>
+          </ul>
+
+          <h4>Outcome</h4>
+          <ul>
+            <li>Retired a legacy PHP admin tool; reports went from hours to one click.</li>
+            <li>Clean controller → service → repository architecture with DI and tests, so the in-house team can extend it without rework.</li>
+          </ul>
+
+          <!-- Screenshot gallery (click to enlarge) -->
+          <div class="gallery">
+            <img src="images/opt-tmn-login.png" alt="JWT login screen" loading="lazy" />
+            <img src="images/opt-tmn-buildings.png" alt="Buildings data table with filters" loading="lazy" />
+            <img src="images/opt-tmn-dashboard.png" alt="Acquisition dashboard with charts" loading="lazy" />
+          </div>
+
+          <div class="stack">
+            <span>Vue 3</span><span>Vuetify</span><span>TypeScript</span><span>Go</span>
+            <span>PostgreSQL</span><span>Google Maps API</span><span>JWT</span>
+            <span>ApexCharts</span><span>Docker</span><span>Jenkins</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Other work -->
+      <h3 class="subhead">Other work</h3>
       <div class="projects">
         <article class="card">
           <h3>End-to-end internal platforms @ Blibli.com</h3>
@@ -235,16 +316,6 @@
             analysis on the warehouse instead of querying production directly.
           </p>
           <div class="stack"><span>Apache Airflow</span><span>BigQuery</span><span>Java</span></div>
-        </article>
-
-        <article class="card">
-          <h3>Full-stack products as sole developer</h3>
-          <p>
-            Across earlier roles, owned applications end-to-end — frontend,
-            backend, MySQL administration, Linux servers, and Docker-based
-            development and production environments.
-          </p>
-          <div class="stack"><span>Laravel</span><span>Node.js</span><span>Nuxt.js</span><span>Docker</span></div>
         </article>
       </div>
     </section>
@@ -352,16 +423,36 @@
 
   </main>
 
+  <!-- Lightbox for project screenshots -->
+  <div class="lightbox" id="lightbox">
+    <button class="close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
   <footer>
     <p>Built by Malik Abdul Aziz · © <span id="year"></span></p>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Scroll reveal
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } });
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    // Click-to-enlarge lightbox
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".featured .cover, .gallery img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("open");
+      });
+    });
+    function closeLb() { lb.classList.remove("open"); lbImg.src = ""; }
+    lb.addEventListener("click", closeLb);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
   </script>
 
 </body>
